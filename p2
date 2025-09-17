@@ -1,0 +1,46 @@
+#include <iostream>
+using namespace std;
+
+
+void reverseByValue(int num) {
+    int reversed = 0;
+    while (num > 0) {
+        reversed = reversed * 10 + (num % 10);
+        num /= 10;
+    }
+    cout << "Reversed (call by value): " << reversed << endl;
+}
+
+
+void reverseByPointer(int* numPtr) {
+    int num = *numPtr;
+    int reversed = 0;
+    while (num > 0) {
+        reversed = reversed * 10 + (num % 10);
+        num /= 10;
+    }
+    cout << "Reversed (call by pointer): " << reversed << endl;
+}
+
+
+void reverseByReference(int& num) {
+    int reversed = 0;
+    int temp = num;  // Use temp so we don't modify original
+    while (temp > 0) {
+        reversed = reversed * 10 + (temp % 10);
+        temp /= 10;
+    }
+    cout << "Reversed (call by reference): " << reversed << endl;
+}
+
+int main() {
+    int number;
+    cout << "Enter an integer: ";
+    cin >> number;
+
+    reverseByValue(number);
+    reverseByPointer(&number);
+    reverseByReference(number);
+
+    return 0;
+}
